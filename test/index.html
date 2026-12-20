@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>YWF test</title>
+  <link rel="stylesheet" href="/yt-watched-filter/content.css">
+  <style>
+    .card { display: inline-block; width: 140px; height: 60px; margin: 4px; border: 1px solid #999; font: 12px sans-serif; }
+  </style>
+  <script>
+    // Minimal chrome.storage stub so content.js runs outside the extension.
+    const store = { sync: { enabled: true, mode: "hide", threshold: 80 }, local: { watchedIds: ["LOCAL123456"] } };
+    const listeners = [];
+    const area = (name) => ({
+      get: (defaults, cb) => cb({ ...defaults, ...store[name] }),
+      set: (obj, cb) => {
+        const changes = {};
+        for (const [k, v] of Object.entries(obj)) { changes[k] = { newValue: v }; store[name][k] = v; }
+        listeners.forEach((l) => l(changes, name));
+        cb && cb();
+      },
+    });
+    window.chrome = { storage: { sync: area("sync"), local: area("local"), onChanged: { addListener: (l) => listeners.push(l) } } };
+  </script>
+</head>
+<body>
+  <!-- old markup, 95% watched: should hide -->
+  <ytd-rich-item-renderer class="card" id="old95">
+    <a href="/watch?v=AAAAAAAAAAA">old 95%</a>
+    <ytd-thumbnail-overlay-resume-playback-renderer><div id="progress" style="width: 95%"></div></ytd-thumbnail-overlay-resume-playback-renderer>
+  </ytd-rich-item-renderer>
+  <!-- old markup, 30% watched: should stay -->
+  <ytd-video-renderer class="card" id="old30">
+    <a href="/watch?v=BBBBBBBBBBB">old 30%</a>
+    <ytd-thumbnail-overlay-resume-playback-renderer><div id="progress" style="width: 30%"></div></ytd-thumbnail-overlay-resume-playback-renderer>
+  </ytd-video-renderer>
+  <!-- new lockup markup, 100% watched: should hide -->
+  <yt-lockup-view-model class="card" id="new100">
+    <a href="/watch?v=CCCCCCCCCCC">new 100%</a>
+    <yt-thumbnail-overlay-progress-bar-view-model><div class="ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment" style="width: 100%"></div></yt-thumbnail-overlay-progress-bar-view-model>
+  </yt-lockup-view-model>
+  <!-- no bar, but in local history: should hide -->
+  <ytd-compact-video-renderer class="card" id="local">
+    <a href="/watch?v=LOCAL123456&t=10s">local history</a>
+  </ytd-compact-video-renderer>
+  <!-- unwatched: should stay -->
+  <ytd-grid-video-renderer class="card" id="fresh">
+    <a href="/watch?v=DDDDDDDDDDD">unwatched</a>
+  </ytd-grid-video-renderer>
+  <script src="/yt-watched-filter/content.js"></script>
+</body>
+</html>

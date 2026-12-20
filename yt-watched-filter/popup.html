@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 13px system-ui, sans-serif; width: 240px; margin: 12px; }
+    h1 { font-size: 14px; margin: 0 0 10px; }
+    label { display: flex; align-items: center; justify-content: space-between; margin: 8px 0; }
+    .row { margin: 8px 0; }
+    small { color: #666; }
+    button { width: 100%; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>YouTube Watched Filter</h1>
+  <label>On <input type="checkbox" id="enabled"></label>
+  <label>Watched videos
+    <select id="mode">
+      <option value="hide">Hide</option>
+      <option value="dim">Dim</option>
+    </select>
+  </label>
+  <div class="row">
+    Count as watched at <b id="thresholdValue"></b>%
+    <input type="range" id="threshold" min="5" max="100" step="5" style="width:100%">
+  </div>
+  <small><span id="count">0</span> videos remembered by this extension</small>
+  <button id="clear">Forget remembered videos</button>
+  <script src="popup.js"></script>
+</body>
+</html>

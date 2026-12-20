@@ -1,0 +1,12 @@
+.ywf-hidden {
+  display: none !important;
+}
+
+.ywf-dimmed {
+  opacity: 0.25 !important;
+  transition: opacity 0.15s;
+}
+
+.ywf-dimmed:hover {
+  opacity: 1 !important;
+}

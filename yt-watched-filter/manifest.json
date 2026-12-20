@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Watched Filter",
+  "version": "1.0.0",
+  "description": "Hides or dims YouTube videos you've already watched.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "YouTube Watched Filter",
+    "default_popup": "popup.html"
+  }
+}
